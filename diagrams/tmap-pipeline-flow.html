@@ -45,6 +45,22 @@
     font-size: 14px;
     margin: 0 0 24px;
   }
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Prompt', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #8a3d05;
+    background: #fdf1e2;
+    border: 1px solid rgba(180,83,9,0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin: 0 0 14px;
+  }
+  .role-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: #b45309; }
   .diagram { width: 100%; overflow-x: auto; }
   svg { display: block; width: 100%; height: auto; }
   footer {
@@ -63,9 +79,10 @@
   <p class="eyebrow">NBLTMAP-GUIDE · PROCESS FLOW</p>
   <h1>ขั้นตอนการใช้งานระบบ T-Map</h1>
   <p class="subtitle">Pipeline flow สำหรับ สกร.อำเภอ / ครู ศกร.ตำบล / บรรณารักษ์ — ตั้งแต่เข้าสู่ระบบจนข้อมูลเผยแพร่สู่สาธารณะ</p>
+  <span class="role-badge"><span class="dot"></span>บทบาท: สกร.อำเภอ</span>
 
   <div class="diagram">
-    <svg viewBox="0 0 1160 480" role="img" aria-labelledby="tmap-flow-title tmap-flow-desc" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1160 500" role="img" aria-labelledby="tmap-flow-title tmap-flow-desc" xmlns="http://www.w3.org/2000/svg">
       <title id="tmap-flow-title">ขั้นตอนการใช้งานระบบ T-Map สำหรับเจ้าหน้าที่อำเภอ</title>
       <desc id="tmap-flow-desc">Flowchart แสดงเส้นทางหลักตั้งแต่เข้าสู่ระบบ ปักหมุดแหล่งเรียนรู้ อัปโหลดสื่อ ไปจนถึงบันทึกและเผยแพร่สู่เว็บสาธารณะ พร้อมสามงานเสริมที่ทำได้ตามต้องการคือ แก้ไขรายการเดิม อัปโหลดแผนที่กราฟฟิก และเปลี่ยนรหัสผ่าน</desc>
 
@@ -129,20 +146,23 @@
       <text x="1020" y="156" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ประชาชนดูได้</text>
       <text x="1020" y="170" fill="#4a5573" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">ไม่ต้องล็อกอิน</text>
 
-      <!-- Optional branch nodes — dashed, muted -->
-      <rect x="460" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="540" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">แก้ไข / ลบ</text>
-      <text x="540" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">รายการเดิม</text>
+      <!-- Optional branch nodes — dashed, each tagged with a site brand hue (§4 component color override, cap 3) -->
+      <!-- amber #b45309 — data maintenance -->
+      <rect x="460" y="320" width="160" height="80" rx="6" fill="rgba(180,83,9,0.06)" stroke="rgba(180,83,9,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="540" y="352" fill="#b45309" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">แก้ไข / ลบ</text>
+      <text x="540" y="368" fill="#b45309" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">รายการเดิม</text>
       <text x="540" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">จัดการฐานข้อมูล T-Map</text>
 
-      <rect x="660" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="740" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">อัปโหลดแผนที่</text>
-      <text x="740" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">กราฟฟิก</text>
+      <!-- emerald #047857 — publication asset -->
+      <rect x="660" y="320" width="160" height="80" rx="6" fill="rgba(4,120,87,0.06)" stroke="rgba(4,120,87,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="740" y="352" fill="#047857" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">อัปโหลดแผนที่</text>
+      <text x="740" y="368" fill="#047857" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">กราฟฟิก</text>
       <text x="740" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">Infographic ประจำอำเภอ</text>
 
-      <rect x="860" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
-      <text x="940" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">เปลี่ยนรหัสผ่าน</text>
-      <text x="940" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ของอำเภอ</text>
+      <!-- rose #be123c — account / security -->
+      <rect x="860" y="320" width="160" height="80" rx="6" fill="rgba(190,18,60,0.06)" stroke="rgba(190,18,60,0.40)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="940" y="352" fill="#be123c" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">เปลี่ยนรหัสผ่าน</text>
+      <text x="940" y="368" fill="#be123c" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ของอำเภอ</text>
       <text x="940" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">อย่างน้อย 8 ตัวอักษร</text>
 
       <!-- ============ LEGEND ============ -->
@@ -159,6 +179,15 @@
 
       <rect x="530" y="442" width="20" height="12" rx="3" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
       <text x="558" y="451" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">งานเสริม — ทำเมื่อจำเป็น</text>
+
+      <rect x="20" y="464" width="14" height="14" rx="3" fill="rgba(180,83,9,0.06)" stroke="rgba(180,83,9,0.40)" stroke-width="1"/>
+      <text x="42" y="474" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">แก้ไขข้อมูล</text>
+
+      <rect x="172" y="464" width="14" height="14" rx="3" fill="rgba(4,120,87,0.06)" stroke="rgba(4,120,87,0.40)" stroke-width="1"/>
+      <text x="194" y="474" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">สื่อเผยแพร่</text>
+
+      <rect x="330" y="464" width="14" height="14" rx="3" fill="rgba(190,18,60,0.06)" stroke="rgba(190,18,60,0.40)" stroke-width="1"/>
+      <text x="352" y="474" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">บัญชี / ความปลอดภัย</text>
     </svg>
   </div>
 
