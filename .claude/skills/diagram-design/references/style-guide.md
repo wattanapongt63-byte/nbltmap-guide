@@ -2,7 +2,7 @@
 
 **The single source of truth for colors, typography, and tokens.** Every diagram draws from this — not from hex values inlined in other reference files. If you want to change the visual skin of Diagram Design, change this file.
 
-Default skin is a cool editorial palette — white-smoke paper, jet-black ink, atomic-tangerine accent, blue-slate muted. It's designed to look good out of the box; swap these values (or run [`onboarding.md`](onboarding.md)) and every new diagram inherits the new skin without touching any type-specific logic.
+**Current skin: nbltmap-guide (T-Map) brand**, onboarded from `index.html`'s `:root` CSS custom properties (§ Folder method — see [`onboarding.md`](onboarding.md)) — warm-cream paper, deep-navy ink, royal-blue accent. Swap these values again any time to change the skin.
 
 To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
@@ -14,20 +14,20 @@ To generate your own from a website URL, see [`onboarding.md`](onboarding.md).
 
 Every token is referred to by **semantic role**, not by its hex value. Type references (`type-*.md`) and SKILL.md say `accent`, not `#f7591f`.
 
-| Role | Purpose | Default (light) | Default (dark) |
+| Role | Purpose | Current (light) | Current (dark) |
 |---|---|---|---|
-| `paper` | Page background, default node fill | `#f5f5f5` (white-smoke) | `#2d3142` (jet-black) |
-| `paper-2` | Diagram container bg, secondary fill | `#ececec` | `#393e53` |
-| `ink` | Primary text, primary stroke | `#2d3142` (jet-black) | `#f5f5f5` (white-smoke) |
-| `muted` | Secondary text, default arrow stroke | `#4f5d75` (blue-slate) | `#bfc0c0` (silver) |
-| `soft` | Sublabels, boundary labels | `#7a8399` | `#8e98ac` |
-| `rule` | Hairline borders | `rgba(45,49,66,0.12)` | `rgba(245,245,245,0.12)` |
-| `rule-solid` | Stronger borders, baselines | `#bfc0c0` (silver) | `rgba(191,192,192,0.25)` |
-| `accent` | Focal / 1–2 max per diagram | `#eb6c36` (atomic-tangerine) | `#f08a59` |
-| `accent-tint` | Fill for accent-bordered boxes | `rgba(235,108,54,0.08)` | `rgba(240,138,89,0.10)` |
-| `link` | HTTP/API calls, external arrows | `#2e5aa8` | `#6a95d8` |
+| `paper` | Page background, default node fill | `#faf7f0` (warm cream) | `#0f1524` (deep navy) |
+| `paper-2` | Diagram container bg, secondary fill | `#ffffff` | `#161e30` |
+| `ink` | Primary text, primary stroke | `#182338` (ink) | `#eef1fb` |
+| `muted` | Secondary text, default arrow stroke | `#4a5573` (ink-soft) | `#aab2cc` |
+| `soft` | Sublabels, boundary labels | `#6d7796` (derived, lighter ink-soft) | `#c3c9de` |
+| `rule` | Hairline borders | `rgba(24,35,56,0.12)` | `rgba(238,241,251,0.12)` |
+| `rule-solid` | Stronger borders, baselines | `rgba(24,35,56,0.22)` | `rgba(238,241,251,0.22)` |
+| `accent` | Focal / 1–2 max per diagram | `#1e3a8a` (site blue) | `#7fa0f0` |
+| `accent-tint` | Fill for accent-bordered boxes | `#eaf0fc` (blue-tint) | `#1a2440` |
+| `link` | HTTP/API calls, external arrows | `#1e3a8a` (site blue — same as accent) | `#7fa0f0` |
 
-> **Brand palette source:** this skin maps to a five-color brand palette — `jet-black #2d3142`, `silver #bfc0c0`, `white-smoke #f5f5f5`, `atomic-tangerine #eb6c36`, `blue-slate #4f5d75`. The `soft`, `rule`, and `link` tokens are derived (lighter slate, ink-at-opacity, and a saturated variant in the blue-slate hue family) to cover roles the brand palette doesn't name directly.
+> **Brand palette source:** onboarded from `index.html`'s `:root` custom properties. `--paper` → `paper`, `--surface` → `paper-2`, `--ink` → `ink`, `--ink-soft` → `muted`, `--blue` → `accent` (the site uses the same blue for `accent` and `link`, since `a{color:var(--blue)}`), `--line`/`--line-strong` → `rule`/`rule-solid`. The site's `--amber` `#b45309`, `--rose` `#be123c`, and `--emerald` `#047857` are its per-role category colors (จังหวัด/อำเภอ/ประชาชน tags) — available as `type-*.md` per-node `color` overrides, not as the diagram `accent` (one accent, per the focal rule). `soft` has no direct site token; derived by lightening `--ink-soft` ~15%.
 
 > **Note:** The pre-baked example HTML files in `assets/` were built under an earlier skin. Regenerating them against the current `style-guide.md` is a v5.1 task. New diagrams the skill produces will use the tokens above.
 
@@ -73,20 +73,20 @@ A self-contained palette for the terminal-window primitive (see [primitive-termi
 
 | Role | Family | Size | Weight | Usage |
 |---|---|---|---|---|
-| `title` | Instrument Serif | 1.75rem | 400 | Page H1 |
-| `node-name` | Geist (sans) | 12px | 600 | Human-readable labels |
-| `sublabel` | Geist Mono | 9px | 400 | Port, protocol, URL, field type |
-| `eyebrow` | Geist Mono | 7–8px | 500, tracked 0.18em, uppercase | Type tags, axis labels |
-| `arrow-label` | Geist Mono | 8px | 400, tracked 0.06em | Arrow annotations |
-| `callout` | Instrument Serif *italic* | 14px | 400 | Editorial asides only |
+| `title` | Prompt | 1.75rem | 600 | Page H1 (site's `--font-display`) |
+| `node-name` | Sarabun | 12px | 600 | Human-readable labels (site's `--font-body`; renders Thai) |
+| `sublabel` | Sarabun | 9px | 400 | Port, protocol, URL, field type — Thai-bearing, so `--font-body` rather than a mono face |
+| `eyebrow` | Prompt | 7–8px | 600, tracked 0.14em, uppercase | Type tags, axis labels (matches site's `.cover .eyebrow` chip) |
+| `arrow-label` | Sarabun | 8px | 400, tracked 0.02em | Arrow annotations |
+| `callout` | Instrument Serif *italic* | 14px | 400 | Editorial asides only — kept off-brand deliberately (see note below) |
 
 ### Font stack
 
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 ```
 
-**Load-bearing rule:** Mono is for *technical* content (ports, commands, URLs, field types). Names go in Geist sans. Page title is Instrument Serif. Italic Instrument Serif is reserved for annotation callouts (see [primitive-annotation.md](primitive-annotation.md)). **Never JetBrains Mono** as a blanket "dev" font.
+**Load-bearing rule:** the brand has no monospace face, and diagram sublabels in this project carry Thai text — Geist Mono/JetBrains Mono don't cover Thai glyphs, so `sublabel`/`eyebrow`/`arrow-label` use the brand sans (Sarabun/Prompt) instead of a mono substitute. `Plus Jakarta Sans` (the site's `--font-num` for tabular/numeric data) is reserved for **pure-numeric or Latin-only** technical labels (ports, counts, coordinates) where Thai coverage isn't needed. Page title is Prompt, matching the site's `h1,h2,h3,h4{font-family:var(--font-display)}`. Italic Instrument Serif stays for annotation callouts (see [primitive-annotation.md](primitive-annotation.md)) per the §"Customizing the skin" constraint below — an all-sans brand still keeps one serif for typographic contrast on English-only editorial asides. **Never JetBrains Mono** as a blanket "dev" font.
 
 ---
 

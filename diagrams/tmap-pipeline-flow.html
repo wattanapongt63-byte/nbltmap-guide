@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>T-Map — ขั้นตอนการใช้งานระบบสำหรับ สกร.อำเภอ</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #faf7f0;
+    --paper-2: #ffffff;
+    --ink: #182338;
+    --muted: #4a5573;
+    --soft: #6d7796;
+    --rule: rgba(24,35,56,0.12);
+    --accent: #1e3a8a;
+    --accent-tint: #eaf0fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Sarabun', system-ui, sans-serif;
+    padding: 2.5rem 1.5rem 2rem;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'Prompt', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin: 0 0 8px;
+  }
+  h1 {
+    font-family: 'Prompt', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.75rem;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    font-family: 'Sarabun', system-ui, sans-serif;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 24px;
+  }
+  .diagram { width: 100%; overflow-x: auto; }
+  svg { display: block; width: 100%; height: auto; }
+  footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    font-family: 'Sarabun', system-ui, sans-serif;
+    font-size: 11px;
+    color: var(--soft);
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">NBLTMAP-GUIDE · PROCESS FLOW</p>
+  <h1>ขั้นตอนการใช้งานระบบ T-Map</h1>
+  <p class="subtitle">Pipeline flow สำหรับ สกร.อำเภอ / ครู ศกร.ตำบล / บรรณารักษ์ — ตั้งแต่เข้าสู่ระบบจนข้อมูลเผยแพร่สู่สาธารณะ</p>
+
+  <div class="diagram">
+    <svg viewBox="0 0 1160 480" role="img" aria-labelledby="tmap-flow-title tmap-flow-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="tmap-flow-title">ขั้นตอนการใช้งานระบบ T-Map สำหรับเจ้าหน้าที่อำเภอ</title>
+      <desc id="tmap-flow-desc">Flowchart แสดงเส้นทางหลักตั้งแต่เข้าสู่ระบบ ปักหมุดแหล่งเรียนรู้ อัปโหลดสื่อ ไปจนถึงบันทึกและเผยแพร่สู่เว็บสาธารณะ พร้อมสามงานเสริมที่ทำได้ตามต้องการคือ แก้ไขรายการเดิม อัปโหลดแผนที่กราฟฟิก และเปลี่ยนรหัสผ่าน</desc>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#4a5573"/>
+        </marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#faf7f0"/>
+
+      <!-- ============ ARROWS (drawn before nodes) ============ -->
+
+      <!-- Main happy-path, accent -->
+      <line x1="180" y1="160" x2="220" y2="160" stroke="#1e3a8a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <line x1="380" y1="160" x2="460" y2="160" stroke="#1e3a8a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <line x1="620" y1="160" x2="700" y2="160" stroke="#1e3a8a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+      <line x1="860" y1="160" x2="940" y2="160" stroke="#1e3a8a" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+
+      <!-- Optional branches out of the publish step, dashed muted, orthogonal elbow r=8 -->
+      <path d="M740,200 V252 Q740,260 732,260 H548 Q540,260 540,268 V320"
+            fill="none" stroke="#6d7796" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path d="M780,200 V320"
+            fill="none" stroke="#6d7796" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      <path d="M820,200 V252 Q820,260 828,260 H932 Q940,260 940,268 V320"
+            fill="none" stroke="#6d7796" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+      <!-- ============ NODES ============ -->
+
+      <!-- 1. Start: เข้าสู่ระบบ -->
+      <ellipse cx="100" cy="160" rx="80" ry="40" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="100" y="156" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">เข้าสู่ระบบ</text>
+      <text x="100" y="170" fill="#4a5573" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">nbltmap.pages.dev</text>
+
+      <!-- 2. ปักหมุดแหล่งเรียนรู้ใหม่ -->
+      <rect x="220" y="120" width="160" height="80" rx="6" fill="#faf7f0"/>
+      <rect x="220" y="120" width="160" height="80" rx="6" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="300" y="150" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ปักหมุดแหล่งเรียนรู้</text>
+      <text x="300" y="166" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ใหม่</text>
+      <text x="300" y="184" fill="#4a5573" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">ประเภท · ชื่อ · พิกัดบนแผนที่</text>
+
+      <!-- 3. อัปโหลดรูป + สื่อดิจิทัล -->
+      <rect x="460" y="120" width="160" height="80" rx="6" fill="#faf7f0"/>
+      <rect x="460" y="120" width="160" height="80" rx="6" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="540" y="150" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">อัปโหลดรูปภาพ</text>
+      <text x="540" y="166" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">+ สื่อดิจิทัล</text>
+      <text x="540" y="184" fill="#4a5573" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">PDF / วิดีโอ / ลิงก์ — ถ้ามี</text>
+
+      <!-- 4. บันทึกและเผยแพร่ (focal) -->
+      <rect x="700" y="120" width="160" height="80" rx="6" fill="#faf7f0"/>
+      <rect x="700" y="120" width="160" height="80" rx="6" fill="#eaf0fc" stroke="#1e3a8a" stroke-width="1.2"/>
+      <text x="780" y="150" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">บันทึกและเผยแพร่</text>
+      <text x="780" y="166" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">สู่ T-Map</text>
+      <text x="780" y="184" fill="#1e3a8a" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">ขึ้นเว็บสาธารณะทันที</text>
+
+      <!-- 5. End: ประชาชนเห็นบนแผนที่ -->
+      <ellipse cx="1020" cy="160" rx="80" ry="40" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="1020" y="156" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ประชาชนดูได้</text>
+      <text x="1020" y="170" fill="#4a5573" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">ไม่ต้องล็อกอิน</text>
+
+      <!-- Optional branch nodes — dashed, muted -->
+      <rect x="460" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="540" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">แก้ไข / ลบ</text>
+      <text x="540" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">รายการเดิม</text>
+      <text x="540" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">จัดการฐานข้อมูล T-Map</text>
+
+      <rect x="660" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="740" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">อัปโหลดแผนที่</text>
+      <text x="740" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">กราฟฟิก</text>
+      <text x="740" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">Infographic ประจำอำเภอ</text>
+
+      <rect x="860" y="320" width="160" height="80" rx="6" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="940" y="352" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">เปลี่ยนรหัสผ่าน</text>
+      <text x="940" y="368" fill="#182338" font-size="12" font-weight="600" font-family="'Sarabun', sans-serif" text-anchor="middle">ของอำเภอ</text>
+      <text x="940" y="386" fill="#6d7796" font-size="8" font-family="'Sarabun', sans-serif" text-anchor="middle">อย่างน้อย 8 ตัวอักษร</text>
+
+      <!-- ============ LEGEND ============ -->
+      <line x1="20" y1="424" x2="1140" y2="424" stroke="rgba(24,35,56,0.10)" stroke-width="0.8"/>
+
+      <ellipse cx="34" cy="448" rx="10" ry="6" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="52" y="451" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">เริ่มต้น / สิ้นสุด</text>
+
+      <rect x="172" y="442" width="20" height="12" rx="3" fill="#ffffff" stroke="#182338" stroke-width="1"/>
+      <text x="200" y="451" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">ขั้นตอนหลัก</text>
+
+      <rect x="330" y="442" width="20" height="12" rx="3" fill="#eaf0fc" stroke="#1e3a8a" stroke-width="1.2"/>
+      <text x="358" y="451" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">เส้นทางหลัก (เผยแพร่)</text>
+
+      <rect x="530" y="442" width="20" height="12" rx="3" fill="rgba(24,35,56,0.02)" stroke="rgba(24,35,56,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="558" y="451" fill="#4a5573" font-size="9" font-family="'Sarabun', sans-serif">งานเสริม — ทำเมื่อจำเป็น</text>
+    </svg>
+  </div>
+
+  <footer>diagram-design skill · nbltmap-guide brand skin (Prompt / Sarabun · onboarded from index.html) · pipeline flow</footer>
+</div>
+</body>
+</html>
